@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Antiinflamatorio Intestinal de 7 Días</title>
+  <style>
+    :root{
+      --bg:#062b30;
+      --bg2:#0b3b3a;
+      --card:#143f3d;
+      --card2:#1d504b;
+      --line:rgba(255,255,255,.14);
+      --text:#eefbf7;
+      --muted:#b9d4ce;
+      --gold:#f2d98a;
+      --mint:#40e0c8;
+      --danger:#ffb4a9;
+      --shadow:0 18px 55px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 6%, rgba(69,224,200,.16), transparent 31%),
+        radial-gradient(circle at 88% 0%, rgba(242,217,138,.10), transparent 28%),
+        linear-gradient(135deg, #041f25, var(--bg), #0b3b31);
+      color:var(--text);
+      min-height:100vh;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:32px 18px 70px}
+    .hero{
+      border:1px solid var(--line);
+      background:linear-gradient(145deg, rgba(20,63,61,.94), rgba(9,43,48,.92));
+      border-radius:28px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;font-size:.78rem}
+    h1{font-size:clamp(2.2rem,5vw,4.6rem);line-height:.98;margin:10px 0 18px;letter-spacing:-.05em}
+    h2{font-size:clamp(1.45rem,2.5vw,2.25rem);margin:0 0 14px;letter-spacing:-.02em}
+    h3{font-size:1.14rem;margin:0 0 8px;color:#fff}
+    p{color:var(--muted);line-height:1.72;font-size:1.02rem}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{
+      background:linear-gradient(180deg, rgba(29,80,75,.92), rgba(13,48,51,.92));
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(0,0,0,.14);
+    }
+    .two{grid-column:span 6}
+    .three{grid-column:span 4}
+    .full{grid-column:1/-1}
+    .btn{
+      appearance:none;border:none;border-radius:16px;padding:14px 18px;
+      background:linear-gradient(135deg,var(--mint),#62f1d5);
+      color:#042426;font-weight:900;cursor:pointer;font-size:1rem;
+      box-shadow:0 12px 26px rgba(64,224,200,.18);
+      transition:.2s transform,.2s opacity;
+      text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .btn.warn{background:rgba(255,180,169,.16);border:1px solid rgba(255,180,169,.38);color:#ffd4ce;box-shadow:none}
+    .nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+    .pill{
+      border:1px solid var(--line);background:rgba(255,255,255,.06);
+      color:var(--muted);border-radius:999px;padding:10px 13px;cursor:pointer;font-weight:800
+    }
+    .pill.active{background:rgba(64,224,200,.17);color:#fff;border-color:rgba(64,224,200,.58)}
+    .progress{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--mint),var(--gold));transition:.35s}
+    .muted{color:var(--muted)}
+    .gold{color:var(--gold)}
+    .mint{color:var(--mint)}
+    .choice{
+      display:block;width:100%;text-align:left;margin:10px 0;padding:17px;border-radius:18px;
+      background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text);cursor:pointer
+    }
+    .choice strong{display:block;font-size:1.05rem;margin-bottom:6px}
+    .choice.selected{border-color:var(--mint);background:rgba(64,224,200,.15)}
+    .yesno{display:flex;gap:10px;flex-wrap:wrap}
+    .yesno button{min-width:86px}
+    .list{display:grid;gap:10px;margin:12px 0 0}
+    .item{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045)}
+    ul{margin:10px 0 0;padding-left:22px;color:var(--muted);line-height:1.8}
+    label{display:block;color:#eaf8f5;font-weight:800;margin:14px 0 6px}
+    input,select,textarea{
+      width:100%;border:1px solid var(--line);background:rgba(255,255,255,.07);
+      color:var(--text);border-radius:14px;padding:12px;font-size:1rem
+    }
+    textarea{min-height:86px;resize:vertical}
+    .section{display:none}
+    .section.active{display:block}
+    .days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+    .daytab{padding:10px 13px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer;font-weight:900}
+    .daytab.active{background:rgba(242,217,138,.16);border-color:rgba(242,217,138,.6);color:#fff}
+    .notice{border:1px solid rgba(242,217,138,.35);background:rgba(242,217,138,.10);border-radius:18px;padding:16px;color:#ffe7a4}
+    .danger{border-color:rgba(255,180,169,.35);background:rgba(255,180,169,.10);color:#ffd4ce}
+    .footerCta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    @media (max-width:850px){.two,.three{grid-column:1/-1}.hero{padding:24px}.wrap{padding:20px 12px 56px}}
+    @media print{
+      body{background:white;color:#111}
+      .nav,.btn,.days{display:none!important}
+      .section{display:block!important;break-inside:avoid}
+      .card,.hero{box-shadow:none;background:white;color:#111;border:1px solid #ddd}
+      p,ul,.muted{color:#333}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Bono interactivo · Reset intestinal</div>
+      <h1>Plan Antiinflamatorio Intestinal de 7 Días</h1>
+      <p>Una guía práctica para reducir carga digestiva, estabilizar energía y apoyar la reparación de la mucosa intestinal. Este plan es educativo y no sustituye diagnóstico, tratamiento ni seguimiento médico.</p>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <p class="muted" id="progressText">Progreso: 0%</p>
+      <div class="footerCta">
+        <button class="btn" onclick="go('perfil')">Comenzar</button>
+        <button class="btn secondary" onclick="window.print()">Imprimir / guardar PDF</button>
+      </div>
+    </header>
+
+    <nav class="nav" id="nav"></nav>
+
+    <section class="section active" id="inicio">
+      <div class="grid">
+        <div class="card two">
+          <h2>Cómo usar este bono</h2>
+          <p>Durante 7 días vas a simplificar tu alimentación para reducir estímulos que pueden irritar el intestino, aumentar inflamación, alterar la microbiota o generar picos de glucosa. La clave es observar: distensión, energía, sueño, tránsito, piel, ánimo y antojos.</p>
+        </div>
+        <div class="card two">
+          <h2>Idea central</h2>
+          <p>Este plan funciona mejor cuando se combina con descanso, hidratación, respiración antes de comer, masticación lenta y caminata suave después de las comidas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="perfil">
+      <div class="card">
+        <h2>1. Elige tu perfil principal</h2>
+        <p>Esto no cambia todo el plan, pero sí orienta las advertencias y la forma de observar tus respuestas.</p>
+        <div id="profiles"></div>
+        <button class="btn" onclick="go('tolerancias')">Continuar</button>
+      </div>
+    </section>
+
+    <section class="section" id="tolerancias">
+      <div class="card">
+        <h2>2. Personalización de tolerancias</h2>
+        <p>Responde sí o no para adaptar advertencias. Tu progreso se guarda en este navegador.</p>
+        <div id="toleranceBox" class="grid"></div>
+        <div id="warnings" class="list"></div>
+        <div class="footerCta">
+          <button class="btn" onclick="go('reglas')">Continuar</button>
+          <button class="btn secondary" onclick="go('perfil')">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reglas">
+      <div class="grid">
+        <div class="card two">
+          <h2>Durante 7 días evita</h2>
+          <ul>
+            <li>Ultraprocesados, comida rápida y embutidos industriales.</li>
+            <li>Azúcar añadida, refrescos y zumos comerciales.</li>
+            <li>Harinas refinadas, bollería y frituras.</li>
+            <li>Aceites vegetales refinados y alcohol.</li>
+          </ul>
+        </div>
+        <div class="card two">
+          <h2>Durante 7 días prioriza</h2>
+          <ul>
+            <li>Proteína limpia en cada comida.</li>
+            <li>Verduras cocidas o suaves.</li>
+            <li>Aceite de oliva virgen extra, caldos y sopas.</li>
+            <li>Infusiones digestivas, hidratación, masticación lenta y cenas ligeras.</li>
+          </ul>
+        </div>
+        <div class="card full notice">
+          Si tienes diabetes medicada, enfermedad renal, enfermedad hepática, embarazo, trastornos de conducta alimentaria, bajo peso, enfermedad inflamatoria intestinal activa, síntomas graves o medicación que requiere comidas específicas, adapta este plan con acompañamiento profesional.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="card">
+        <h2>3. Plan diario de 7 días</h2>
+        <div class="days" id="dayTabs"></div>
+        <div id="dayContent"></div>
+      </div>
+    </section>
+
+    <section class="section" id="recetas">
+      <div class="grid" id="recipes"></div>
+    </section>
+
+    <section class="section" id="compra">
+      <div class="card">
+        <h2>Lista de compra</h2>
+        <p>Imprime esta sección o guárdala como PDF.</p>
+        <div class="grid" id="shopping"></div>
+      </div>
+    </section>
+
+    <section class="section" id="seguimiento">
+      <div class="card">
+        <h2>Seguimiento diario</h2>
+        <p>Registra tus señales. Estos datos quedan guardados solo en tu navegador mediante localStorage.</p>
+        <div class="days" id="trackTabs"></div>
+        <div id="trackForm"></div>
+      </div>
+    </section>
+
+    <section class="section" id="resultado">
+      <div class="card">
+        <h2>Resultado final</h2>
+        <div id="resultBox"></div>
+        <div class="footerCta">
+          <a class="btn" href="https://www.mentorontologico.com/" target="_blank" rel="noopener">Quiero conocer el Mentoring Ontológico de Salud y Bienestar</a>
+          <button class="btn secondary" onclick="window.print()">Imprimir / guardar PDF</button>
+          <button class="btn warn" onclick="resetAll()">Reiniciar plan</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+const sections=[
+  ['inicio','Inicio'],['perfil','Perfil'],['tolerancias','Tolerancias'],['reglas','Reglas'],['plan','Plan 7 días'],['recetas','Recetas'],['compra','Lista de compra'],['seguimiento','Seguimiento'],['resultado','Resultado']
+];
+const profiles=[
+  ['digestivo','Digestivo sensible','Distensión, gases, estreñimiento, diarrea, intolerancias o digestión lenta.'],
+  ['metabolico','Metabólico-inflamatorio','Resistencia a la insulina, sobrepeso, grasa abdominal, hipertensión, cansancio después de carbohidratos o diabetes tipo 2.'],
+  ['autoinmune','Autoinmune o inflamatorio sistémico','Enfermedad autoinmune, dolor articular, piel reactiva, migrañas, fatiga o inflamación persistente.'],
+  ['preventivo','Preventivo / optimización','Persona relativamente sana que quiere optimizar mucosa, microbiota y energía.']
+];
+const tolerances=[
+  ['huevos','¿Toleras huevos?'],['pescado','¿Toleras pescado?'],['lacteos','¿Toleras lácteos fermentados como yogur natural o kéfir?'],
+  ['legumbres','¿Te inflaman las legumbres?'],['cruciferas','¿Te hinchas con brócoli, coliflor u otras crucíferas?'],
+  ['reflujo','¿Tienes reflujo?'],['diabetes','¿Tienes diabetes tipo 2 o usas medicación para glucosa?'],
+  ['renal','¿Tienes enfermedad renal diagnosticada?'],['hipertension','¿Tienes hipertensión?'],['sibo','¿Sospechas SIBO o fermentación excesiva?']
+];
+const plan=[
+{t:'Día 1 — Descanso digestivo',i:'Bajar ruido digestivo. Comer simple. Evitar fermentación excesiva.',d:'Tortilla de 2 huevos con calabacín cocido y aceite de oliva virgen extra. Alternativa sin huevo: pescado blanco o pollo desmenuzado con aguacate y calabacín cocido.',c:'Pechuga de pollo, pavo o pescado blanco con zanahoria y calabaza cocida. Añadir aceite de oliva al final.',n:'Caldo o sopa de huesos con verduras suaves.',inf:'Manzanilla o hinojo.',a:'Comer sin pantallas y caminar 10 minutos después de la comida principal.',o:'¿Bajó la hinchazón? ¿Cómo estuvo tu energía después de comer?'},
+{t:'Día 2 — Estabilidad energética',i:'Evitar picos de glucosa y sostener energía más estable.',d:'Huevos revueltos con espinaca cocida y aguacate. Alternativa: yogur natural sin azúcar solo si se tolera, con semillas de chía hidratadas y nueces en poca cantidad.',c:'Sardinas, pescado blanco o pollo con judías verdes y un poco de boniato si se necesita carbohidrato.',n:'Crema de calabaza con proteína ligera.',inf:'Jengibre suave o manzanilla.',a:'Evitar picoteo entre comidas y observar ansiedad por dulce.',o:'¿Tuviste menos sueño después de comer? ¿Sentiste menos necesidad de café o azúcar?'},
+{t:'Día 3 — Apoyo a la mucosa',i:'Aportar materia prima para reparación intestinal.',d:'Infusión caliente con una lámina de gelatina ecológica sin sabor. Acompañar con proteína según tolerancia.',c:'Carne limpia, pollo o pescado con calabacín, zanahoria y aceite de oliva.',n:'Sopa de huesos o caldo con verduras cocidas.',inf:'Manzanilla o hinojo.',a:'Apoyo opcional: colágeno hidrolizado + vitamina C si se tolera.',o:'¿Hay menos gases? ¿La digestión se siente más suave?'},
+{t:'Día 4 — Microbiota con tolerancia',i:'Observar respuesta a fibra y fermentados sin forzar.',d:'Tortilla simple o proteína ligera con aguacate.',c:'Pollo o pescado con verduras cocidas. Si se necesita energía, añadir arroz blanco o basmati en pequeña cantidad.',n:'Crema de calabaza o sopa suave con proteína.',inf:'Fermentados opcionales: una cucharadita de chucrut o kéfir natural sin azúcar solo si se tolera. Si genera hinchazón, suspender.',a:'Observar respuesta a fibra y fermentados.',o:'¿Cómo reaccionas a pequeñas cantidades de fermentados? ¿La fibra te ayuda o te inflama?'},
+{t:'Día 5 — Desinflamación sistémica',i:'Apoyar el cuerpo con omega-3, polifenoles y comida simple.',d:'Proteína limpia con verduras suaves y aceite de oliva.',c:'Pescado azul pequeño, como sardinas, con verduras cocidas.',n:'Caldo con gelatina natural o sopa de huesos.',inf:'Hinojo, manzanilla o jengibre suave.',a:'Caminar después de comer y cenar temprano.',o:'¿Notas menos rigidez, menos pesadez corporal o más claridad mental?'},
+{t:'Día 6 — Consolidación',i:'Repetir lo que funcionó y retirar lo que generó molestias.',d:'Infusión + colágeno o gelatina, acompañada de una comida proteica ligera.',c:'Pollo, pavo, pescado o carne limpia con verduras tolerables.',n:'Sopa suave, caldo o crema de verduras.',inf:'Manzanilla o hinojo.',a:'Caminar 10 minutos después de comida y cena.',o:'¿Tu tránsito intestinal está más regular? ¿Tu sueño mejoró?'},
+{t:'Día 7 — Evaluación',i:'Cerrar la semana sin experimentar demasiado y comparar con el día 1.',d:'Proteína + grasa saludable + verdura suave.',c:'Plato antiinflamatorio completo: proteína limpia, verdura cocida, aceite de oliva y carbohidrato opcional según tolerancia.',n:'Caldo reparador o sopa ligera.',inf:'Infusión digestiva tolerada.',a:'Comparar día 1 y día 7.',o:'Compara: distensión, energía, sueño, tránsito, piel, ánimo, claridad mental y antojos.'}
+];
+const recipes=[
+ ['Sopa de huesos reparadora','Huesos de ternera, pollo o pescado, agua, un chorrito de vinagre de manzana y cocción lenta. Añade verduras suaves al final, cuela y conserva.'],
+ ['Infusión con gelatina ecológica','Infusión caliente de manzanilla o hinojo. Añade una lámina de gelatina ecológica sin sabor hasta disolver. Puedes acompañar con vitamina C si la toleras.'],
+ ['Plato antiinflamatorio básico','Proteína limpia + verdura cocida + aceite de oliva virgen extra + carbohidrato opcional según perfil y tolerancia.'],
+ ['Crema digestiva','Calabaza, zanahoria, calabacín, aceite de oliva y proteína aparte. Simple, suave y fácil de digerir.'],
+ ['Cena ligera de reparación intestinal','Caldo + verduras suaves + proteína ligera. Ideal para cerrar el día sin sobrecargar la digestión.']
+];
+const shopping={
+ 'Proteínas':['Huevos','Pollo','Pavo','Pescado blanco','Sardinas','Carne no procesada'],
+ 'Verduras suaves':['Calabacín','Zanahoria','Calabaza','Judías verdes','Espinaca cocida','Acelga'],
+ 'Grasas saludables':['Aceite de oliva virgen extra','Aguacate','Aceitunas'],
+ 'Carbohidratos opcionales':['Boniato','Arroz blanco o basmati','Quinoa si se tolera','Patata cocida y enfriada'],
+ 'Apoyo intestinal':['Gelatina ecológica sin sabor','Colágeno hidrolizado','Vitamina C','Glutamina','Huesos para caldo','Jengibre','Manzanilla','Hinojo']
+};
+let state=JSON.parse(localStorage.getItem('planAI7')||'{}');
+let currentDay=0, trackDay=0;
+function save(){localStorage.setItem('planAI7',JSON.stringify(state)); updateProgress();}
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',p.dataset.id===id));updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function updateProgress(){let score=0;if(state.profile)score+=15;if(state.tolerances&&Object.keys(state.tolerances).length>=10)score+=15; if(state.readRules)score+=10; if(state.tracking)score+=Math.min(45,Object.keys(state.tracking).length*6.4); if(score>100)score=100; document.getElementById('progressBar').style.width=score+'%'; document.getElementById('progressText').textContent='Progreso: '+Math.round(score)+'%';}
+function renderNav(){document.getElementById('nav').innerHTML=sections.map(([id,l])=>`<button class="pill ${id==='inicio'?'active':''}" data-id="${id}" onclick="go('${id}')">${l}</button>`).join('');}
+function renderProfiles(){document.getElementById('profiles').innerHTML=profiles.map(([id,t,d])=>`<button class="choice ${state.profile===id?'selected':''}" onclick="state.profile='${id}';save();renderProfiles()"><strong>${t}</strong><span class="muted">${d}</span></button>`).join('');}
+function renderTol(){state.tolerances=state.tolerances||{}; document.getElementById('toleranceBox').innerHTML=tolerances.map(([id,q])=>`<div class="card three"><h3>${q}</h3><div class="yesno"><button class="btn ${state.tolerances[id]===true?'':'secondary'}" onclick="state.tolerances['${id}']=true;save();renderTol()">Sí</button><button class="btn ${state.tolerances[id]===false?'':'secondary'}" onclick="state.tolerances['${id}']=false;save();renderTol()">No</button></div></div>`).join('');
+ let w=[]; let t=state.tolerances;
+ if(t.reflujo)w.push('Reflujo: evita menta, limón y cenas grasas.');
+ if(t.diabetes)w.push('Diabetes o medicación para glucosa: no hagas ayuno sin supervisión profesional.');
+ if(t.renal)w.push('Enfermedad renal: adapta proteína y minerales con un profesional.');
+ if(t.sibo)w.push('SIBO o fermentación excesiva: evita exceso de fermentados, legumbres y fibra agresiva al inicio.');
+ if(t.hipertension)w.push('Hipertensión: cuidado con regaliz no DGL y exceso de sodio.');
+ document.getElementById('warnings').innerHTML=w.map(x=>`<div class="notice danger">${x}</div>`).join('');
+}
+function renderPlan(){document.getElementById('dayTabs').innerHTML=plan.map((d,i)=>`<button class="daytab ${i===currentDay?'active':''}" onclick="currentDay=${i};renderPlan()">Día ${i+1}</button>`).join('');
+ const d=plan[currentDay]; document.getElementById('dayContent').innerHTML=`<div class="grid"><div class="card full"><h2>${d.t}</h2><p><b class="gold">Intención:</b> ${d.i}</p></div>
+ ${[['Desayuno',d.d],['Comida',d.c],['Cena',d.n],['Infusión',d.inf],['Acción del día',d.a],['Autoobservación',d.o]].map(x=>`<div class="card two"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`;
+ state.readRules=true; save();
+}
+function renderRecipes(){document.getElementById('recipes').innerHTML=recipes.map(r=>`<div class="card two"><h2>${r[0]}</h2><p>${r[1]}</p></div>`).join('');}
+function renderShopping(){document.getElementById('shopping').innerHTML=Object.entries(shopping).map(([k,arr])=>`<div class="card three"><h3>${k}</h3><ul>${arr.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');}
+function renderTracking(){document.getElementById('trackTabs').innerHTML=plan.map((d,i)=>`<button class="daytab ${i===trackDay?'active':''}" onclick="trackDay=${i};renderTracking()">Día ${i+1}</button>`).join(''); state.tracking=state.tracking||{}; const v=state.tracking[trackDay]||{};
+ document.getElementById('trackForm').innerHTML=`<div class="grid">
+ ${field('dist','Distensión abdominal del 1 al 10','number',v.dist||'')}
+ ${field('energy','Energía después de comer del 1 al 10','number',v.energy||'')}
+ <div class="card two"><label>Tránsito intestinal</label><select onchange="track('transit',this.value)"><option>${v.transit||'Selecciona'}</option><option>Estreñimiento</option><option>Normal</option><option>Diarrea</option><option>Alternancia</option></select></div>
+ <div class="card two"><label>Sueño</label><select onchange="track('sleep',this.value)"><option>${v.sleep||'Selecciona'}</option><option>Profundo</option><option>Interrumpido</option><option>Insuficiente</option></select></div>
+ ${field('mood','Estado de ánimo','text',v.mood||'')}
+ ${field('cravings','Antojos','text',v.cravings||'')}
+ ${field('goodFood','Alimento que cayó especialmente bien','text',v.goodFood||'')}
+ ${field('badFood','Alimento que cayó mal','text',v.badFood||'')}
+ <div class="card full"><label>Observación del día</label><textarea oninput="track('note',this.value)">${v.note||''}</textarea></div>
+ </div><div class="footerCta"><button class="btn" onclick="go('resultado');renderResult()">Ver resultado</button></div>`;
+}
+function field(id,label,type,value){return `<div class="card two"><label>${label}</label><input type="${type}" value="${value}" oninput="track('${id}',this.value)"/></div>`}
+function track(k,v){state.tracking=state.tracking||{};state.tracking[trackDay]=state.tracking[trackDay]||{};state.tracking[trackDay][k]=v;save();}
+function avg(key){let vals=Object.values(state.tracking||{}).map(x=>Number(x[key])).filter(x=>!isNaN(x)&&x>0); return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'Sin datos';}
+function renderResult(){
+ const entries=Object.entries(state.tracking||{}); const d1=state.tracking?.[0]||{}, d7=state.tracking?.[6]||{};
+ let classification='Sin cambios: puede requerir abordaje más profundo.';
+ if(Number(d7.dist)<Number(d1.dist)||Number(d7.energy)>Number(d1.energy)) classification='Buena respuesta: mejoró distensión, energía o alguna señal principal.';
+ else if(entries.length>=3) classification='Respuesta parcial: hay datos registrados, conviene revisar patrones y sostener estrategia.';
+ let notes=entries.map(([d,x])=>x.note?`<li>Día ${Number(d)+1}: ${x.note}</li>`:'').join('');
+ document.getElementById('resultBox').innerHTML=`<div class="grid">
+ <div class="card two"><h3>Promedio de distensión</h3><p class="gold" style="font-size:2rem;font-weight:900">${avg('dist')}</p></div>
+ <div class="card two"><h3>Promedio de energía</h3><p class="mint" style="font-size:2rem;font-weight:900">${avg('energy')}</p></div>
+ <div class="card full notice"><b>Clasificación:</b> ${classification}</div>
+ <div class="card two"><h3>Día 1 vs Día 7</h3><p>Distensión: ${d1.dist||'—'} → ${d7.dist||'—'}<br>Energía: ${d1.energy||'—'} → ${d7.energy||'—'}</p></div>
+ <div class="card two"><h3>Notas principales</h3><ul>${notes||'<li>Aún no hay notas registradas.</li>'}</ul></div>
+ <div class="card full"><h2>Tu semana antiinflamatoria te dio información valiosa.</h2><p>Si después de 7 días observas que tu cuerpo responde, tal vez no necesitas más consejos sueltos, sino una estrategia integral. El Mentoring Ontológico de Salud y Bienestar trabaja intestino, metabolismo, inflamación, estrés oxidativo, sistema nervioso, hábitos y dimensión emocional de forma coordinada.</p></div>
+ </div>`;
+}
+function resetAll(){if(confirm('¿Reiniciar todo el plan?')){localStorage.removeItem('planAI7');state={};location.reload();}}
+renderNav();renderProfiles();renderTol();renderPlan();renderRecipes();renderShopping();renderTracking();renderResult();updateProgress();
+</script>
+</body>
+</html>
